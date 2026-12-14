@@ -6,13 +6,23 @@ PullRequestBenchmark uses binary feedback on existing, complex PRs to evaluate A
 
 This effort might seem similar to [SWE-bench](https://www.swebench.com/) at first glance, but there are [key differences](#PullRequestBenchmark-vs-SWE-bench).
 
+## Status
+
+Early and unfinished (March to April 2024). The dataset in `data/dataset_entries.json` has 15 hand-picked pull requests from public GitHub projects, each labelled approved or rejected (reasons in `data/rejection_reasons.json`). `pull_request_benchmark/run_benchmark.py` is a draft runner that uses [PyLLMs](https://github.com/kagisearch/pyllms); you must put your API key into it before running. No results have been published.
+
+```
+pip install -r requirements.txt
+cd pull_request_benchmark
+python run_benchmark.py
+```
+
 ## Expert PR reviewers are likely expert PR creators
 
 The journey towards automating the programming profession as we know it today is both exciting and vitally important. This is the heart of our motivation for leveraging Large Language Models (LLMs) to review PRs (Pull Requests) as a representative step in this significant transition.
 
 1. **Assertion: Expertise in PR Review Capabilities Equates to Expertise in PR Creation Capability**
 
-    a. *Intuitive Argument (Competence Argument)*: If LLMs can expertly review and make decisions on complex PRs—covering major refactoring, architecture redesigns, large feature additions, intricate bug fixes, or advanced security measures—it intuitively implies that they are also capable of creating complex high-quality PRs. The understanding, analysis, and judgment required to review such PRs would necessarily entail the ability to create them.
+    a. *Intuitive Argument (Competence Argument)*: If LLMs can expertly review and make decisions on complex PRs(covering major refactoring, architecture redesigns, large feature additions, intricate bug fixes, or advanced security measures), it intuitively implies that they are also capable of creating complex high-quality PRs. The understanding, analysis, and judgment required to review such PRs would necessarily entail the ability to create them.
 
     b. *Logical Argument (Bootstrap Argument)*: Leveraging LLMs' expert review skills, even initially basic PRs could be iteratively generated and refined. This process of self-evaluation and improvement, akin to bootstrapping, could potentially lead to the creation of high-quality, human-level PRs over time.
 
